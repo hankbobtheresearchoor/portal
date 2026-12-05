@@ -194,10 +194,12 @@ internal enum ModelProjections {
     }
 
     private static func encode(_ obj: [String: Any]) -> String? {
-        guard JSONSerialization.isValidJSONObject(obj),
-              let data = try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys]) else {
+        guard JSONSerialization.isValidJSONObject(obj) else { return nil }
+        do {
+            let data = try JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys])
+            return String(data: data, encoding: .utf8)
+        } catch {
             return nil
         }
-        return String(data: data, encoding: .utf8)
     }
 }
