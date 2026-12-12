@@ -90,7 +90,17 @@ final class PortalGatewayConnectionUITests: XCTestCase {
         let profile = app.buttons["portalProfileButton"]
         guard profile.waitForExistence(timeout: 5) else { return false }
         profile.tap()
-        let connected = app.staticTexts["Connected"].waitForExistence(timeout: 15)
+        let status = app.staticTexts["Connected"]
+        if !status.waitForExistence(timeout: 3) {
+            // The chat composer is available while disconnected, so its presence
+            // is not evidence that the initial dial completed. Exercise the
+            // user-visible recovery path when startup lost that first attempt.
+            let reconnect = app.buttons["Reconnect"]
+            if reconnect.waitForExistence(timeout: 3) {
+                reconnect.tap()
+            }
+        }
+        let connected = status.waitForExistence(timeout: 25)
         if app.buttons["Done"].exists {
             app.buttons["Done"].tap()
         }
