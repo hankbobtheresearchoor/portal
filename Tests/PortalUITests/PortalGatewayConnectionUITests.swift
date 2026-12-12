@@ -124,14 +124,21 @@ final class PortalGatewayConnectionUITests: XCTestCase {
 
     @MainActor
     private func backButtonCount(in app: XCUIApplication) -> Int {
-        app.navigationBars.buttons.allElementsBoundByIndex.filter { button in
+        let navigationBackButtons = app.navigationBars.buttons.allElementsBoundByIndex.filter { button in
             let label = button.label
             return label == "Back" || label == "Sessions"
         }.count
+        return navigationBackButtons + (app.buttons["portalReturnToChat"].exists ? 1 : 0)
     }
 
     @MainActor
     private func navigateBackToChatHome(in app: XCUIApplication) {
+        let chatHomeButton = app.buttons["portalReturnToChat"].firstMatch
+        if chatHomeButton.waitForExistence(timeout: 3) {
+            chatHomeButton.tap()
+            return
+        }
+
         let sessionsBackButton = app.navigationBars.buttons["Sessions"].firstMatch
         if sessionsBackButton.waitForExistence(timeout: 3) {
             sessionsBackButton.tap()
