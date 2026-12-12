@@ -187,7 +187,7 @@ final class PortalOfflineSmokeUITests: XCTestCase {
     @MainActor
     private func attachedRun(titled title: String, in application: XCUIApplication) -> XCUIElement {
         application.descendants(matching: .any)
-            .matching(NSPredicate(format: "label BEGINSWITH %@", title))
+            .matching(NSPredicate(format: "label CONTAINS %@", title))
             .firstMatch
     }
 
